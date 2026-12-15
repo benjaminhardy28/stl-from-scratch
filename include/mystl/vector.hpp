@@ -70,13 +70,24 @@ public:
     }
 
 
+    // destructor
+    ~vector(){
+        for (std::size_t i = 0; i < size_; ++i) {
+            alloc_.destroy(data_ + i);
+        }
+        alloc_.deallocate(data_, capacity_);
+    }
+
     // ----- ASSIGMENTS -----
     
     // assignment copy
     vector<T>& operator=(const vector<T>& other){
         if(this != &other){
-            delete[] data_;
-            data_ = allocate_(other.capacity_);
+            for (std::size_t i = 0; i < size_; ++i) {
+                alloc_.destroy(data_ + i);
+            }
+            alloc_.deallocate(data_, capacity_);
+            data_ = alloc_.allocate(other.capacity_);
 
             for(size_t i=0; i<other.size_; i++){
                 alloc_.construct(data_ + i, other[i]);
@@ -85,20 +96,28 @@ public:
             size_ = other.size_;
             capacity_ = other.capacity_;
         }
-    } 
+        return *this;
+    }
 
     // assignment move
     vector<T>& operator=(vector<T>&& other) {
         if(this != &other){
-            delete[] data_;
-            data_ = other._data;
-            size_ = other._size;
-            capacity_ = other._capacity;
-            other._data = nullptr;
-            other._size = 0;
-            other._capacity = 0;
+            for (std::size_t i = 0; i < size_; ++i) {
+                alloc_.destroy(data_ + i);
+            }
+            alloc_.deallocate(data_, capacity_);
+            data_ = other.data_;
+            size_ = other.size_;
+            capacity_ = other.capacity_;
+            other.data_ = nullptr;
+            other.size_ = 0;
+            other.capacity_ = 0;
         }
+        return *this;
     }
+
+
+    
 
     // ----- HELPERS -----
 

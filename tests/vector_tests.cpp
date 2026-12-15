@@ -1,5 +1,16 @@
 #include "mystl/vector.hpp"
 
+// counts live objects to prove the destructor destroys each element
+struct Counted {
+    static int alive;
+    Counted() { ++alive; }
+    Counted(const Counted&) { ++alive; }
+    ~Counted() { --alive; }
+};
+
+int Counted::alive = 0;
+
+
 int main(){
 
     mystl::vector<int> vec1;
@@ -32,4 +43,11 @@ int main(){
         assert(vec6[i] = i+1);
     }
     assert(vec5.size() == 0 && vec5.capacity() == 0);
+
+    // destructor: checking RAII
+    { // start of scope
+        mystl::vector<Counted> vec7(5, Counted{});
+        assert(Counted::alive == 5);
+    } // end of scope
+    assert(Counted::alive == 0);
 }
