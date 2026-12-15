@@ -29,7 +29,7 @@ public:
     void construct(T* p, Args&&... args){
         // placement new, variation of new that constructs object in pre-allocated memory
         // syntax: new (memory addres) Type(arguments)
-        new(p) T(std::forward<Args>(args)...);
+        new(p) T(std::forward<Args>(args)...); // If args is empty, it calls new(p) T() which zero-initializes
      }
 
     void destroy(T* p){

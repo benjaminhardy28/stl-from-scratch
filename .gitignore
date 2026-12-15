@@ -1,1 +1,10 @@
 /build
+
+# compiled test binaries
+tests/*_tests
+
+# compiler artifacts
+*.o
+*.pch
+*.out
+*.dSYM/
