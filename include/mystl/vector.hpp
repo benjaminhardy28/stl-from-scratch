@@ -10,6 +10,7 @@ namespace mystl {
 template <typename T, typename Allocator = mystl::allocator<T>>
 class vector {
 public:
+    using iterator = T*;
 
     // ----- CONSTRUCTORS -----
 
@@ -117,7 +118,45 @@ public:
     }
 
 
-    
+    // ----- MODIFIERS -----
+   
+    iterator insert(iterator pos, const T& value) { // passing value as const reference to avoid modifying and copying
+        size_t new_index = pos - data_;
+      
+        if(size_ == capacity_) { // need to double array size
+            size_t new_capacity;
+            if(capacity_ == 0) new_capacity = 1;
+            else new_capacity = capacity_ * 2;
+
+            T* new_data = alloc_.allocate(new_capacity);
+
+            for(size_t i=0; i<new_index; i++){
+                alloc_.construct(new_data + i, mystl::move(data_[i]));
+            }
+            alloc_.construct(new_data + new_index, value);
+            for(size_t i=new_index; i<size_; i++){
+                alloc_.construct(new_data + i + 1, mystl::move(data_[i]));
+            }
+
+            for(size_t i=0; i<size_; i++){
+                alloc_.destroy(data_ + i);
+            }
+            alloc_.deallocate(data_, capacity_);
+            data_ = new_data;
+            capacity_ = new_capacity;
+        } else if (new_index == size_) {
+            alloc_.construct(data_ + new_index, value);
+        } else {
+            alloc_.construct(data_ + size_, mystl::move(data_[size_-1]));
+            for(int i=size_-1; i>new_index; i--){
+                data_[i] = data_[i-1];
+            }
+            data_[new_index] = value; 
+        }
+        size_++;
+        return data_ + new_index;
+
+    }
 
     // ----- HELPERS -----
 
@@ -129,12 +168,24 @@ public:
         return data_[index];
     }
 
+    iterator begin() noexcept {
+        return data_;
+    }
+
+    iterator end() noexcept {
+        return data_ + size_;
+    }
+
     size_t size() const{
         return size_;
     }
 
     size_t capacity() const{
         return capacity_;
+    }
+
+    bool empty() const{
+        return size_ == 0;
     }
 
 private:

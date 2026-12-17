@@ -44,6 +44,21 @@ int main(){
     }
     assert(vec5.size() == 0 && vec5.capacity() == 0);
 
+    // test iterators
+    int p = 0;
+    for(mystl::vector<int>::iterator it = vec6.begin(); it != vec6.end(); it++) { // or for(int& val : vec6){
+        assert(*it == ++p);
+    } 
+
+    // insert
+    mystl::vector<int> vecInt;
+    vecInt.insert(vecInt.begin(), 1);
+    assert(vecInt[0] == 1 && vecInt.size() == 1);
+    vecInt.insert(vecInt.end(), 2);
+    vecInt.insert(vecInt.begin(), 0);
+    assert(vecInt.capacity() == 4 && vecInt.size() == 3);
+    assert(vecInt[0] == 0 && vecInt[1] == 1 && vecInt[2] == 2);
+
     // destructor: checking RAII
     { // start of scope
         mystl::vector<Counted> vec7(5, Counted{});
