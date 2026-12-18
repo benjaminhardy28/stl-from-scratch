@@ -155,7 +155,17 @@ public:
         }
         size_++;
         return data_ + new_index;
+    }
 
+
+    iterator erase(iterator pos) {
+        size_t index = pos - data_;
+        for(size_t i=index; i<size_-1; i++){
+            data_[i] = data_[i+1];
+        }
+        alloc_.destroy(&data_[size_-1]);
+        size_--;
+        return &data_[index];
     }
 
     // ----- HELPERS -----
