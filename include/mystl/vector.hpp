@@ -11,6 +11,7 @@ template <typename T, typename Allocator = mystl::allocator<T>>
 class vector {
 public:
     using iterator = T*;
+    using reference = T&;
 
     // ----- CONSTRUCTORS -----
 
@@ -157,7 +158,6 @@ public:
         return data_ + new_index;
     }
 
-
     iterator erase(iterator pos) {
         size_t index = pos - data_;
         for(size_t i=index; i<size_-1; i++){
@@ -166,6 +166,18 @@ public:
         alloc_.destroy(&data_[size_-1]);
         size_--;
         return &data_[index];
+    }
+
+    void push_back(const T& value) {
+        insert(end(), value);
+    }
+
+    void pop_back() {
+        erase(end());
+    }
+
+    reference back(){
+        return data_[size_-1];
     }
 
     // ----- HELPERS -----

@@ -59,6 +59,18 @@ int main(){
     assert(vecInt.capacity() == 4 && vecInt.size() == 3);
     assert(vecInt[0] == 0 && vecInt[1] == 1 && vecInt[2] == 2);
 
+    // erase
+    vecInt.erase(vecInt.begin());
+    assert(vecInt.capacity() == 4 && vecInt.size() == 2);
+    assert(vecInt[0] == 1 && vecInt[1] == 2);
+
+    // push_back
+    vecInt.push_back(10);
+    assert(vecInt.back() == 10);
+    vecInt.pop_back();
+    assert(vecInt.back() != 10);
+
+
     // destructor: checking RAII
     { // start of scope
         mystl::vector<Counted> vec7(5, Counted{});
