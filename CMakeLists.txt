@@ -13,3 +13,7 @@ add_test(NAME test_allocator COMMAND test_allocator)
 add_executable(vector_tests tests/vector_tests.cpp)
 target_link_libraries(vector_tests PRIVATE mystl)
 add_test(NAME vector_tests COMMAND vector_tests)
+
+add_executable(unique_ptr_tests tests/unique_ptr_tests.cpp)
+target_link_libraries(unique_ptr_tests PRIVATE mystl)
+add_test(NAME unique_ptr_tests COMMAND unique_ptr_tests)
